@@ -44,6 +44,10 @@ class Binary{
         updateheight(pl);
     }
     void LRrotation(nodes p){
+        nodes pl=p.lchild;
+        nodes plr=pl.rchild;
+        plr.rchild=p;
+        updateheight(plr);
     }
     void RLrotation(nodes p){
 
@@ -79,7 +83,7 @@ class Binary{
 public class CreationofAVL {
     public static void main(String[] args) {
     Binary b=new Binary();
-        int[] a = {30,10,20};
+        int[] a = {30,20,10};
         for(int k:a){
             b.insert(k);
         }

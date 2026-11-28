@@ -35,6 +35,7 @@ class Binary{
         }
         return p;
     }
+//
     void LLrotation(nodes p){
         nodes pl=p.lchild;
         nodes plr=pl.rchild;

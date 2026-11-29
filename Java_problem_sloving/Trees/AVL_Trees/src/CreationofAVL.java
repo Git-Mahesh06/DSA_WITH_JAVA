@@ -26,42 +26,41 @@ class Binary{
         updateheight(p);
         if(bf(p)==2 && bf(p.lchild)==-1){
             LRrotation(p);
-        } else if (bf(p)==2 && bf(p.lchild)==1) {
+        } if (bf(p)==2 && bf(p.lchild)==1) {
             LLrotation(p);
-        } else if (bf(p)==-2 && bf(p.rchild)==1) {
+        } if (bf(p)==-2 && bf(p.rchild)==1) {
             RLrotation(p);
-        } else if (bf(p)==-2 && bf(p.rchild)==-1) {
+        } if (bf(p)==-2 && bf(p.rchild)==-1) {
             RRrotation(p);
         }
         return p;
     }
 //
-    void LLrotation(nodes p){
+    nodes LLrotation(nodes p){
         nodes pl=p.lchild;
         nodes plr=pl.rchild;
         p.lchild=plr;
         pl.rchild=p;
         updateheight(p);
         updateheight(pl);
+
+        return pl;
     }
-    void LRrotation(nodes p){
-        nodes pl=p.lchild;
-        nodes plr=pl.rchild;
-        p.lchild=plr;
-        plr.lchild=pl;
-        plr.rchild=p;
-        updateheight(plr);
+    nodes LRrotation(nodes p){
+        p.lchild=RRrotation(p.lchild);
+        return LLrotation(p);
     }
     void RLrotation(nodes p){
 
     }
-    void RRrotation(nodes p){
+    nodes RRrotation(nodes p){
         nodes pr=p.rchild;
-        nodes prr=pr.rchild;
-        pr.lchild=prr;
-        pr.rchild=p;
+        nodes prl=pr.rchild;
+        p.lchild=prl;
+        pr.lchild=p;
         updateheight(p);
         updateheight(pr);
+        return pr;
     }
     void updateheight(nodes p){
         nodes plh=p.lchild;
@@ -84,8 +83,18 @@ class Binary{
            inorder(p.rchild);
         }
     }
+    void preorder(nodes p){
+        if(p!=null) {
+            System.out.print(p.data+" ");
+            preorder(p.lchild);
+            preorder(p.rchild);
+        }
+    }
     void in(){
         inorder(root);
+    }
+    void p(){
+        preorder(root);
     }
 }
 public class CreationofAVL {
@@ -95,7 +104,7 @@ public class CreationofAVL {
         for(int k:a){
             b.insert(k);
         }
-        b.in();
-
+        //b.in();
+        b.p();
     }
 }

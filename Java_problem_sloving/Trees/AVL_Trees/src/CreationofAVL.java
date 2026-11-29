@@ -1,110 +1,127 @@
-class nodes{
-    int lh,rh;
-    nodes lchild;
-    int data;
-    nodes rchild;
-    nodes(int da){
-        data=da;
-        lh=rh=1;
-        lchild=rchild=null;
+class Node {
+    int key;
+    Node left, right;
+    int heightLeft, heightRight;
+
+    Node(int key) {
+        this.key = key;
+        this.left = null;
+        this.right = null;
+        this.heightLeft = 1;
+        this.heightRight = 1;
     }
 }
-class Binary{
-    nodes root;
-    Binary(){
-        root=null;
-    }
-    nodes BSTAVLcreation(nodes p,int key){
-        if(p==null){
-            p=new nodes(key);
-            return p;
-        }
-        if(p.data>key)
-            p.lchild=BSTAVLcreation(p.lchild,key);
-        if(key>p.data)
-            p.rchild=BSTAVLcreation(p.rchild,key);
-        updateheight(p);
-        if(bf(p)==2 && bf(p.lchild)==-1){
-            LRrotation(p);
-        } if (bf(p)==2 && bf(p.lchild)==1) {
-            LLrotation(p);
-        } if (bf(p)==-2 && bf(p.rchild)==1) {
-            RLrotation(p);
-        } if (bf(p)==-2 && bf(p.rchild)==-1) {
-            RRrotation(p);
-        }
-        return p;
-    }
-//
-    nodes LLrotation(nodes p){
-        nodes pl=p.lchild;
-        nodes plr=pl.rchild;
-        p.lchild=plr;
-        pl.rchild=p;
-        updateheight(p);
-        updateheight(pl);
 
-        return pl;
-    }
-    nodes LRrotation(nodes p){
-        p.lchild=RRrotation(p.lchild);
-        return LLrotation(p);
-    }
-    void RLrotation(nodes p){
+class AVLTree {
+    Node root;
 
+    int getBalanceFactor(Node node) {
+        return node.heightLeft - node.heightRight;
     }
-    nodes RRrotation(nodes p){
-        nodes pr=p.rchild;
-        nodes prl=pr.rchild;
-        p.lchild=prl;
-        pr.lchild=p;
-        updateheight(p);
-        updateheight(pr);
-        return pr;
+
+
+
+    Node llRotation(Node node) {
+        Node left = node.left;
+        Node plr = left.right;
+        node.left = plr;
+        left.right = node;
+        updateHeight(node);
+        updateHeight(left);
+        return left;
     }
-    void updateheight(nodes p){
-        nodes plh=p.lchild;
-        nodes prh=p.rchild;
-        if(plh==null) p.lh=1;
-        else p.lh=plh.lh>plh.rh?plh.lh+1:plh.rh+1;
-        if(prh==null) p.rh=1;
-        else p.rh=prh.lh>prh.rh?prh.lh+1:prh.rh+1;
+    Node lrRotation(Node node) {
+        node.left = rrRotation(node.left);
+        return llRotation(node);
     }
-    int bf(nodes p){
-        return p.lh-p.rh;
+
+    Node rrRotation(Node node) {
+        Node right = node.right;
+        Node prl = right.left;
+        node.right = prl;
+        right.left = node;
+        updateHeight(node);
+        updateHeight(right);
+        return right;
     }
-    void insert(int key){
-        root=BSTAVLcreation(root,key);
+
+    Node rlRotation(Node node) {
+        node.right = llRotation(node.right);
+        return rrRotation(node);
     }
-    void inorder(nodes p){
-        if(p!=null){
-           inorder(p.lchild);
-           System.out.print(" "+p.data);
-           inorder(p.rchild);
+
+
+    private void updateHeight(Node node) {
+        if(node == null) {
+            return;
+        }
+        Node left = node.left;
+        Node right = node.right;
+        if(left == null) {
+            node.heightLeft = 1;
+        } else {
+            node.heightLeft = left.heightLeft > left.heightRight ? left.heightLeft + 1 : left.heightRight + 1;
+        }
+        if(right == null) {
+            node.heightRight = 1;
+        } else {
+            node.heightRight = right.heightLeft > right.heightRight ? right.heightLeft + 1 : right.heightRight + 1;
         }
     }
-    void preorder(nodes p){
-        if(p!=null) {
-            System.out.print(p.data+" ");
-            preorder(p.lchild);
-            preorder(p.rchild);
+
+    Node insert(Node node, int key) {
+        if (node == null) {
+            return new Node(key);
+        }
+
+        if (key < node.key) {
+            node.left = insert(node.left, key);
+        } else if (key > node.key) {
+            node.right = insert(node.right, key);
+        } else {
+            return node;
+        }
+        updateHeight(node);
+
+
+        if (getBalanceFactor(node) == 2 && getBalanceFactor(node.left) == 1) {
+            node = llRotation(node);
+        }
+
+        if (getBalanceFactor(node) == 2 && getBalanceFactor(node.left) == -1) {
+            node = lrRotation(node);
+        }
+        if (getBalanceFactor(node) == -2 && getBalanceFactor(node.right) == -1) {
+            node = rrRotation(node);
+        }
+        if (getBalanceFactor(node) == -2 && getBalanceFactor(node.right) == 1) {
+            node = rlRotation(node);
+        }
+        return node;
+    }
+
+    void preOrder(Node node) {
+        if (node != null) {
+            System.out.print(node.key + " ");
+            preOrder(node.left);
+            preOrder(node.right);
         }
     }
-    void in(){
-        inorder(root);
-    }
-    void p(){
-        preorder(root);
-    }
+
+
+
 }
+
 public class CreationofAVL {
     public static void main(String[] args) {
-    Binary b=new Binary();
-        int[] a = {30,20,10};
-        for(int k:a){
-            b.insert(k);
-        }
-        //b.in();
-        b.p();
+        AVLTree tree = new AVLTree();
+        tree.root = tree.insert(tree.root, 10);
+        tree.root = tree.insert(tree.root, 20);
+        tree.root = tree.insert(tree.root, 30);
+        tree.root = tree.insert(tree.root, 40);
+        tree.root = tree.insert(tree.root, 50);
+        tree.root = tree.insert(tree.root, 25);
+
+        tree.preOrder(tree.root);
     }
 }

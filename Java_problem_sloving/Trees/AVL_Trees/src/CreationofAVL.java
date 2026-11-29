@@ -47,6 +47,8 @@ class Binary{
     void LRrotation(nodes p){
         nodes pl=p.lchild;
         nodes plr=pl.rchild;
+        p.lchild=plr;
+        plr.lchild=pl;
         plr.rchild=p;
         updateheight(plr);
     }
@@ -58,8 +60,8 @@ class Binary{
         nodes prr=pr.rchild;
         pr.lchild=prr;
         pr.rchild=p;
-        updateheight(pr);
         updateheight(p);
+        updateheight(pr);
     }
     void updateheight(nodes p){
         nodes plh=p.lchild;

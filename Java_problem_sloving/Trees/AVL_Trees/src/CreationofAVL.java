@@ -54,7 +54,12 @@ class Binary{
 
     }
     void RRrotation(nodes p){
-
+        nodes pr=p.rchild;
+        nodes prr=pr.rchild;
+        pr.lchild=prr;
+        pr.rchild=p;
+        updateheight(pr);
+        updateheight(p);
     }
     void updateheight(nodes p){
         nodes plh=p.lchild;

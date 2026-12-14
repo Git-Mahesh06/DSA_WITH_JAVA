@@ -8,10 +8,21 @@ public class insertheap {
         }
       a[i]=t;
     }
+    static void inserth(int[] a, int n){
+        int t=a[n];
+        int i=n;
+        while(a[i/2]<t && i>0){
+            a[i]=a[i/2];
+            i=i/2;
+        }
+        a[i]=t;
+    }
     public static void main(String[] args) {
-        int[] a={50,40,20,15,30,10,5,60};
-        insertheap1(a,a.length);
-       for(int i:a)
+        int[] a={10,15,20,30,5,25,40};
+//        insertheap1(a,a.length);
+       for(int i=1;i<a.length;i++)
+           inserth(a,i);
+        for(int i:a)
            System.out.println(i+" ");
     }
 }

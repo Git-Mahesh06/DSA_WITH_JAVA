@@ -9,6 +9,7 @@ public class insertheap {
       a[i]=t;
     }
     static void inserth(int[] a, int n){
+
         int t=a[n];
         int i=n;
         while(a[i/2]<t && i>0){
@@ -43,7 +44,13 @@ public class insertheap {
         for(int i:a)
            System.out.print(i+" ");
         System.out.println();
-        System.out.println(delete(a,a.length));
+      //  System.out.println(delete(a,a.length));
+
+        System.out.println();
+        for(int i=a.length-1;i>=1;i--){
+            int v=delete(a,i);
+            a[i]=v;
+        }
         for(int i:a)
             System.out.print(i+" ");
     }
